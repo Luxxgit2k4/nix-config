@@ -155,4 +155,42 @@
 
  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
+# Gaming, hardware and graphics setup
+{
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true; # Required for Steam / 32-bit games
+  };
+
+  services.xserver.videoDrivers = [ "modesetting" "nvidia" ];
+
+  hardware.nvidia = {
+    modesetting.enable = true;
+    open = true; # RTX 2050 supports NVIDIA's open kernel modules
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+
+    powerManagement = {
+      enable = true;
+      finegrained = true; # Powers down the RTX 2050 when idle
+    };
+
+    prime = {
+      offload = {
+        enable = true;
+        enableOffloadCmd = true; # Gives you the `nvidia-offload` wrapper command
+      };
+      # Double-check these with the lspci command above
+      intelBusId = "PCI:0:2:0";
+      nvidiaBusId = "PCI:1:0:0";
+    };
+  };
+
+  # Optional: helpful for gaming performance
+  programs.gamemode.enable = true;
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
+  };
 }
