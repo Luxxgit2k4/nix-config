@@ -156,7 +156,6 @@
  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
 # Gaming, hardware and graphics setup
-{
   hardware.graphics = {
     enable = true;
     enable32Bit = true; # Required for Steam / 32-bit games
