@@ -96,6 +96,19 @@
 
  # Install lazygit and its configs
  programs.lazygit.enable = true;
+
+ # Enabling gamemode for gaming performance
+  programs.gamemode.enable = true;
+
+ # Installing steam and enabling some configs
+  programs.steam = {
+    enable = true;
+    remotePlay.openFirewall = true;
+    dedicatedServer.openFirewall = true;
+  };
+
+ # Install vlc and its configs
+ programs.vlc.enable = true; 
    
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -126,6 +139,13 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+
+  # Enable qbittorrent daemon
+ services.qbittorrent = {
+  enable = true;
+  openFirewall = true;
+  webuiPort = 8080;
+}; 
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
@@ -187,13 +207,5 @@
       intelBusId = "PCI:0:2:0";
       nvidiaBusId = "PCI:1:0:0";
     };
-  };
-
-  # Optional: helpful for gaming performance
-  programs.gamemode.enable = true;
-  programs.steam = {
-    enable = true;
-    remotePlay.openFirewall = true;
-    dedicatedServer.openFirewall = true;
   };
 }
