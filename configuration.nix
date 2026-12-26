@@ -93,6 +93,10 @@
  enable = true;
  defaultEditor = true;
 };
+
+ # Install lazygit and its configs
+ programs.lazygit.enable = true;
+   
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
