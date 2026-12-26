@@ -124,7 +124,7 @@
      curl
      tailscale
      neovim
-     
+     qbittorrent
    ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -139,13 +139,6 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
-
-  # Enable qbittorrent daemon
- services.qbittorrent = {
-  enable = true;
-  openFirewall = true;
-  webuiPort = 8080;
-}; 
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
